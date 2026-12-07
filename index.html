@@ -2,23 +2,46 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Bella Pasta | Restaurant Italien</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bella Pasta | Restaurant italien à Paris</title>
+  <meta name="description" content="Bella Pasta, restaurant italien familial : pizzas, pâtes et plats traditionnels faits maison avec des produits frais. Découvrez le menu et réservez votre table." />
+  <meta name="theme-color" content="#ff8a5c" />
+
+  <!-- Aperçu lors d'un partage (LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Bella Pasta | Restaurant italien" />
+  <meta property="og:description" content="Plats faits maison, ingrédients frais et ambiance chaleureuse. Découvrez le menu et réservez une table." />
+  <meta property="og:image" content="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9D%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; }
     a { text-decoration: none; color: inherit; }
-    header { background: linear-gradient(120deg, #ff8a5c, #ffca7a); color: #fff; padding: 20px 40px; position: sticky; top: 0; z-index: 100; }
+    :focus-visible { outline: 3px solid #2b1a10; outline-offset: 3px; }
+
+    .skip-link { position: absolute; left: -9999px; top: 10px; background: #fff; color: #222; padding: 8px 14px; border-radius: 6px; z-index: 200; }
+    .skip-link:focus { left: 10px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    header { background: linear-gradient(120deg, #ff8a5c, #ffca7a); color: #2b1a10; padding: 20px 40px; position: sticky; top: 0; z-index: 100; }
     .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-weight: bold; font-size: 1.4rem; }
     nav ul { display: flex; gap: 20px; list-style: none; }
-    nav a { font-weight: 500; }
+    nav a { font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
 
-    .hero { background: url('https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg') center/cover no-repeat; color: #fff; text-align: center; padding: 120px 20px; }
+    .hero { background: url('https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat; color: #fff; text-align: center; padding: 120px 20px; }
     .hero-overlay { background: rgba(0,0,0,0.6); padding: 80px 20px; max-width: 800px; margin: 0 auto; border-radius: 8px; }
     .hero h1 { font-size: 2.8rem; margin-bottom: 20px; }
     .hero p { font-size: 1.1rem; margin-bottom: 30px; }
-    .btn { display: inline-block; padding: 12px 28px; border-radius: 30px; background: #ff8a5c; color: #fff; font-weight: bold; }
+    .btn { display: inline-block; padding: 12px 28px; border: 0; border-radius: 30px; background: #c2410c; color: #fff; font: inherit; font-weight: bold; cursor: pointer; }
     .btn:hover { opacity: 0.9; }
 
     section { padding: 60px 20px; }
@@ -26,21 +49,25 @@
     h2 { font-size: 2rem; margin-bottom: 20px; }
 
     .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-    .about img { width: 100%; border-radius: 10px; object-fit: cover; }
+    .about img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 10px; object-fit: cover; }
     .about-text p { margin-bottom: 15px; }
 
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px; }
     .menu-item { border: 1px solid #eee; border-radius: 8px; padding: 15px; }
     .menu-item h3 { margin-bottom: 8px; }
-    .price { color: #ff8a5c; font-weight: bold; }
+    .price { color: #c2410c; font-weight: bold; }
 
     .testimonial-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 20px; }
     .testimonial { background: #f9f9f9; padding: 20px; border-radius: 8px; font-style: italic; }
+    .testimonial cite { font-style: normal; font-weight: bold; }
 
     .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; margin-top: 20px; }
     form { display: flex; flex-direction: column; gap: 10px; }
-    input, textarea { padding: 10px; border-radius: 5px; border: 1px solid #ccc; font: inherit; }
+    input, textarea { padding: 10px; border-radius: 5px; border: 1px solid #767676; font: inherit; }
     textarea { min-height: 120px; resize: vertical; }
+    form .btn { align-self: flex-start; }
+    .hidden { display: none; }
+    .contact-info a { text-decoration: underline; }
 
     footer { text-align: center; padding: 20px; background: #222; color: #fff; font-size: 0.9rem; }
 
@@ -50,15 +77,18 @@
       header { padding: 15px 20px; }
       .nav-container { flex-direction: column; gap: 10px; }
       nav ul { flex-wrap: wrap; justify-content: center; }
+      html { scroll-padding-top: 120px; }
     }
   </style>
 </head>
 <body>
 
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
   <header>
     <div class="nav-container">
       <div class="logo">Bella Pasta</div>
-      <nav>
+      <nav aria-label="Navigation principale">
         <ul>
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#menu">Menu</a></li>
@@ -69,97 +99,111 @@
     </div>
   </header>
 
-  <section class="hero" id="accueil">
-    <div class="hero-overlay">
-      <h1>Le goût authentique de l’Italie</h1>
-      <p>Plats faits maison, ingrédients frais et ambiance chaleureuse au cœur de la ville.</p>
-      <a href="#contact" class="btn">Réserver une table</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="container about">
-      <div class="about-text">
-        <h2>À propos de Bella Pasta</h2>
-        <p>Bella Pasta est un restaurant italien familial qui propose des recettes traditionnelles revisitées avec des produits frais et de saison.</p>
-        <p>Notre équipe vous accueille midi et soir dans un cadre convivial pour vos déjeuners, dîners en famille ou entre amis.</p>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="hero-overlay">
+        <h1>Le goût authentique de l’Italie</h1>
+        <p>Plats faits maison, ingrédients frais et ambiance chaleureuse au cœur de la ville.</p>
+        <a href="#contact" class="btn">Réserver une table</a>
       </div>
-      <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg" alt="Salle de restaurant">
-    </div>
-  </section>
+    </section>
 
-  <section id="menu">
-    <div class="container">
-      <h2>Notre Menu</h2>
-      <p>Une sélection de pizzas, pâtes et plats traditionnels cuisinés avec passion.</p>
-      <div class="menu-grid">
-        <div class="menu-item">
-          <h3>Pizza Margherita</h3>
-          <p>Tomate, mozzarella, basilic frais.</p>
-          <p class="price">10€</p>
+    <section aria-labelledby="titre-apropos">
+      <div class="container about">
+        <div class="about-text">
+          <h2 id="titre-apropos">À propos de Bella Pasta</h2>
+          <p>Bella Pasta est un restaurant italien familial qui propose des recettes traditionnelles revisitées avec des produits frais et de saison.</p>
+          <p>Notre équipe vous accueille midi et soir dans un cadre convivial pour vos déjeuners, dîners en famille ou entre amis.</p>
         </div>
-        <div class="menu-item">
-          <h3>Lasagnes maison</h3>
-          <p>Viande hachée, sauce tomate, béchamel, gratinées au four.</p>
-          <p class="price">13€</p>
-        </div>
-        <div class="menu-item">
-          <h3>Spaghetti Carbonara</h3>
-          <p>Pancetta, œuf, pecorino, poivre noir.</p>
-          <p class="price">12€</p>
-        </div>
-        <div class="menu-item">
-          <h3>Tiramisu</h3>
-          <p>Dessert italien traditionnel au café.</p>
-          <p class="price">6€</p>
-        </div>
+        <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" loading="lazy" decoding="async" alt="Salle de restaurant chaleureuse avec tables dressées">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="avis">
-    <div class="container">
-      <h2>Ils parlent de nous</h2>
-      <div class="testimonial-list">
-        <div class="testimonial">
-          « Un vrai voyage en Italie ! Les pizzas sont excellentes et le personnel très chaleureux. »
-          <br><br><strong>— Marie</strong>
-        </div>
-        <div class="testimonial">
-          « Meilleur restaurant italien du quartier. Les lasagnes sont à tomber. »
-          <br><br><strong>— Karim</strong>
-        </div>
-        <div class="testimonial">
-          « Ambiance conviviale, plats généreux, on reviendra ! »
-          <br><br><strong>— Julie & Thomas</strong>
+    <section id="menu" aria-labelledby="titre-menu">
+      <div class="container">
+        <h2 id="titre-menu">Notre Menu</h2>
+        <p>Une sélection de pizzas, pâtes et plats traditionnels cuisinés avec passion.</p>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <h3>Pizza Margherita</h3>
+            <p>Tomate, mozzarella, basilic frais.</p>
+            <p class="price">10€</p>
+          </div>
+          <div class="menu-item">
+            <h3>Lasagnes maison</h3>
+            <p>Viande hachée, sauce tomate, béchamel, gratinées au four.</p>
+            <p class="price">13€</p>
+          </div>
+          <div class="menu-item">
+            <h3>Spaghetti Carbonara</h3>
+            <p>Pancetta, œuf, pecorino, poivre noir.</p>
+            <p class="price">12€</p>
+          </div>
+          <div class="menu-item">
+            <h3>Tiramisu</h3>
+            <p>Dessert italien traditionnel au café.</p>
+            <p class="price">6€</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contact">
-    <div class="container">
-      <h2>Contact & Réservation</h2>
-      <div class="contact-grid">
-        <form>
-          <input type="text" placeholder="Votre nom" required />
-          <input type="email" placeholder="Votre email" required />
-          <input type="text" placeholder="Sujet" />
-          <textarea placeholder="Votre message / demande de réservation"></textarea>
-          <button type="submit" class="btn">Envoyer</button>
-        </form>
-        <div>
-          <h3>Informations</h3>
-          <p><strong>Adresse :</strong> 12 rue de l’Italie, 75000 Paris</p>
-          <p><strong>Téléphone :</strong> 01 23 45 67 89</p>
-          <p><strong>Horaires :</strong><br>Lun–Sam : 12h–14h / 19h–23h<br>Dimanche : fermé</p>
+    <section id="avis" aria-labelledby="titre-avis">
+      <div class="container">
+        <h2 id="titre-avis">Ils parlent de nous</h2>
+        <div class="testimonial-list">
+          <figure class="testimonial">
+            <blockquote>« Un vrai voyage en Italie ! Les pizzas sont excellentes et le personnel très chaleureux. »</blockquote>
+            <figcaption><br><cite>— Marie</cite></figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>« Meilleur restaurant italien du quartier. Les lasagnes sont à tomber. »</blockquote>
+            <figcaption><br><cite>— Karim</cite></figcaption>
+          </figure>
+          <figure class="testimonial">
+            <blockquote>« Ambiance conviviale, plats généreux, on reviendra ! »</blockquote>
+            <figcaption><br><cite>— Julie &amp; Thomas</cite></figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="contact" aria-labelledby="titre-contact">
+      <div class="container">
+        <h2 id="titre-contact">Contact &amp; Réservation</h2>
+        <div class="contact-grid">
+          <!-- Formulaire géré par Netlify Forms (voir les étapes de déploiement) -->
+          <form name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="hidden"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+            <label for="nom" class="sr-only">Votre nom</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="name" required />
+
+            <label for="email" class="sr-only">Votre email</label>
+            <input type="email" id="email" name="email" placeholder="Votre email" autocomplete="email" required />
+
+            <label for="sujet" class="sr-only">Sujet</label>
+            <input type="text" id="sujet" name="sujet" placeholder="Sujet" />
+
+            <label for="message" class="sr-only">Votre message ou demande de réservation</label>
+            <textarea id="message" name="message" placeholder="Votre message / demande de réservation" required></textarea>
+
+            <button type="submit" class="btn">Envoyer</button>
+          </form>
+          <div class="contact-info">
+            <h3>Informations</h3>
+            <p><strong>Adresse :</strong> 12 rue de l’Italie, 75000 Paris</p>
+            <p><strong>Téléphone :</strong> <a href="tel:+33123456789">01 23 45 67 89</a></p>
+            <p><strong>Horaires :</strong><br>Lun–Sam : 12h–14h / 19h–23h<br>Dimanche : fermé</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © 2025 Bella Pasta – Site démo réalisé par Rayane (Développeur Web).
+    © 2026 Bella Pasta – Site de démonstration réalisé par Rayane (Développeur Web).
   </footer>
 
 </body>
